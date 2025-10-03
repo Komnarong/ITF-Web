@@ -1,0 +1,37 @@
+nav {
+    background-color: dodgerblue;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body {
+    margin: 0;
+}
+
+select {
+    margin-bottom: 5px;
+    margin-top: 5px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+h2 {
+    margin-left: 20px;
+}
+h3 {
+    float: right;
+}
+
+img {
+    margin-left: 20px;
+}
+
+p {
+    margin-left: 20px;
+    margin-right: 20px
+}
+
+fieldset {
+    margin-left: 20px;
+}
