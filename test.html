@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITF Simple Bank</title>
+    <style>
+        /* สไตล์ (CSS) ยังคงเหมือนเดิมเพื่อให้โครงสร้างคงที่ */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .header, .footer {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            flex-grow: 1;
+        }
+        .bank-title {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .bank-title h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+        .balance-box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #fffaf0; /* แถบสีเหลืองอ่อน */
+        }
+        .content-sections {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .account-overview, .financial-tools {
+            width: 50%;
+        }
+        h2 {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        .info-group {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .balance-info .balance-row {
+            display: grid;
+            grid-template-columns: 150px 100px;
+            align-items: center;
+            margin-bottom: 5px;
+            gap: 10px;
+        }
+        .balance-info .button-container {
+            display: grid;
+            grid-template-columns: 150px 100px;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        input[type="text"], input[type="number"], select {
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .balance-info input {
+            text-align: right;
+            width: 100px; 
+        }
+        .currency-converter input {
+            width: 100px;
+            text-align: right;
+        }
+        button {
+            width: 80px; 
+            padding: 6px 0; 
+            border: 1px solid #007bff;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+        .balance-info .button-container button {
+            grid-column: 2 / 3; 
+            width: 80px; 
+            justify-self: start; 
+        }
+        .bank-operation div, .currency-converter div {
+            display: flex; 
+            align-items: center;
+            margin-top: 10px;
+        }
+        .bank-operation button, .currency-converter button {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span class="left-header">67070057</span>
+        <span class="center-header">ITF Website</span>
+        <span class="right-header">Week 14</span>
+    </div>
+
+    <div class="container">
+        <div class="bank-title">
+            <h1>ITF Simple Bank</h1>
+        </div>
+        <p>Welcome to my first HTML + CSS + JS website!</p>
+
+        <div class="balance-box">
+            <p>1, Current account balance: <strong id="displayAccountBalance">1000</strong>, Current cash balance: <strong id="displayCashBalance">1000</strong></p>
+        </div>
+
+        <div class="content-sections">
+            <div class="account-overview">
+                <h2>Account Overview</h2>
+                <div class="account-info">
+                    <h3>Account Information</h3>
+                    <div class="info-group">
+                        <span>Name:</span> <span>Teepada Chuenprempre</span>
+                    </div>
+                    <div class="info-group">
+                        <span>Type:</span> <span>Savings Account</span>
+                    </div>
+                </div>
+
+                <div class="balance-info" style="margin-top: 20px;">
+                    <h3>Balance Information</h3>
+                    
+                    <div class="balance-row">
+                        <span>Current account balance:</span> <input type="number" id="inputAccountBalance" value="1000">
+                    </div>
+                    
+                    <div class="balance-row">
+                        <span>Current cash balance:</span> <input type="number" id="inputCashBalance" value="1000">
+                    </div>
+                    
+                    <div class="button-container">
+                        <button onclick="updateBalances()">Change</button>
+                    </div>
+                </div>
+
+                <div class="bank-operation" style="margin-top: 20px;">
+                    <h3>Bank Operation</h3>
+                    <div style="margin-top: 10px;">
+                        <select>
+                            <option value="deposit">Deposit</option>
+                            <option value="withdraw">Withdraw</option>
+                        </select>
+                        <button>Proceed</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="financial-tools">
+                <h2>Financial Tools</h2>
+
+                <div class="currency-converter">
+                    <h3>Currency Converter</h3>
+                    <div class="info-group" style="grid-template-columns: 100px 1fr;">
+                        <span>Input balance:</span> <input type="number" value="0">
+                    </div>
+                    <div class="info-group" style="grid-template-columns: 100px 1fr;">
+                        <span>Output balance:</span> <input type="text" value="0" readonly>
+                    </div>
+                    <div class="info-group" style="grid-template-columns: 100px 1fr;">
+                        <span>Input currency:</span>
+                        <div style="display: flex; align-items: center;">
+                            <select>
+                                <option value="usd">USD</option>
+                                <option value="thb">THB</option>
+                            </select>
+                            <button>Convert</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span>© 2025 ITF Simple Bank. All rights reserved.</span>
+    </div>
+
+    <script>
+        function updateBalances() {
+            // 1. ดึงค่าจากช่อง Input
+            const accountInput = document.getElementById('inputAccountBalance').value;
+            const cashInput = document.getElementById('inputCashBalance').value;
+
+            // 2. ดึง element ของส่วนแสดงผลในแถบสีเหลือง
+            const accountDisplay = document.getElementById('displayAccountBalance');
+            const cashDisplay = document.getElementById('displayCashBalance');
+
+            // 3. ตรวจสอบว่าค่าที่ป้อนเข้ามาเป็นตัวเลขหรือไม่ (ป้องกันช่องว่างหรือข้อความ)
+            const newAccountBalance = parseFloat(accountInput) || 0; // ใช้ 0 ถ้าไม่ใช่ตัวเลข
+            const newCashBalance = parseFloat(cashInput) || 0;
+
+            // 4. อัปเดตค่าในแถบสีเหลือง
+            accountDisplay.textContent = newAccountBalance.toLocaleString();
+            cashDisplay.textContent = newCashBalance.toLocaleString();
+            
+            // สามารถเพิ่มการแจ้งเตือนได้ เช่น:
+            // alert('ยอดคงเหลือถูกอัปเดตแล้ว!');
+        }
+    </script>
+
+</body>
+</html>

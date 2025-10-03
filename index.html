@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -50,5 +50,176 @@
         </fieldset>
     <h2>Financial Tools</h3>
 </select>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITF Simple Bank</title>
+    <style>
+        /* Basic inline styles to mimic the layout and colors from the image */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0; /* Light gray background */
+        }
+        .header {
+            background-color: #007bff; /* Blue header background */
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .bank-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .bank-title h1 {
+            margin-left: 15px;
+            font-size: 24px;
+        }
+        .balance-box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .content-sections {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .account-overview, .financial-tools {
+            width: 48%; /* To make them side-by-side */
+        }
+        h2 {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        .info-group {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .info-group label {
+            font-weight: bold;
+        }
+        .info-group span, .info-group input {
+            font-weight: normal;
+        }
+        .balance-info .info-group {
+            grid-template-columns: 150px auto 50px; /* Label, Value, Button */
+        }
+        .balance-info input {
+            width: 80px;
+            text-align: right;
+            padding: 5px;
+        }
+        .currency-converter input {
+            padding: 5px;
+            width: 100px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span class="left-header">68070011</span>
+        <span class="center-header">ITF Website</span>
+        <span class="right-header">Week 14</span>
+    </div>
+
+    <div class="container">
+        <div class="bank-title">
+            <!-- <img src="smiley_face_icon.png" alt="Smiley Face Icon" style="width: 50px; height: 50px; vertical-align: middle;"> -->
+            <h1>ITF Simple Bank</h1>
+        </div>
+        <p>Welcome to my first HTML + CSS + JS website!</p>
+
+        <div class="balance-box">
+            <p>1, Current account balance: **1000**, Current cash balance: **1000**</p>
+        </div>
+
+        <div class="content-sections">
+
+            <div class="account-overview">
+                <h2>Account Overview</h2>
+
+                <div class="account-info">
+                    <!-- <img src="person_icon.png" alt="Person Icon" style="width: 50px; height: 50px; float: left; margin-right: 10px;"> -->
+                    <h3>Account Information</h3>
+                    <div class="info-group">
+                        <span>Name:</span> <span>Teepada Chuenprempre</span>
+                    </div>
+                    <div class="info-group">
+                        <span>Type:</span> <span>Savings Account</span>
+                    </div>
+                </div>
+
+                <div class="balance-info" style="clear: both; margin-top: 20px;">
+                    <!-- <img src="briefcase_icon.png" alt="Briefcase Icon" style="width: 50px; height: 50px; float: left; margin-right: 10px;"> -->
+                    <h3>Balance Information</h3>
+                    <div class="info-group">
+                        <span>Current account balance:</span> <input type="text" value="1000" readonly>
+                    </div>
+                    <div class="info-group">
+                        <span>Current cash balance:</span> <input type="text" value="1000" readonly> <button>Change</button>
+                    </div>
+                </div>
+
+                <div class="bank-operation" style="margin-top: 20px;">
+                    <!-- <img src="bank_icon.png" alt="Bank Icon" style="width: 50px; height: 50px; float: left; margin-right: 10px;"> -->
+                    <h3>Bank Operation</h3>
+                    <div style="display: flex; align-items: center;">
+                        <select>
+                            <option value="deposit">Deposit</option>
+                            <option value="withdraw">Withdraw</option>
+                        </select>
+                        <button style="margin-left: 10px;">Proceed</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="financial-tools">
+                <h2>Financial Tools</h2>
+
+                <div class="currency-converter">
+                    <!-- <img src="coins_icon.png" alt="Coins Icon" style="width: 50px; height: 50px; float: left; margin-right: 10px;"> -->
+                    <h3>Currency Converter</h3>
+                    <div class="info-group" style="grid-template-columns: 100px 1fr;">
+                        <span>Input balance:</span> <input type="text" value="0">
+                    </div>
+                    <div class="info-group" style="grid-template-columns: 100px 1fr;">
+                        <span>Output balance:</span> <input type="text" value="0" readonly>
+                    </div>
+                    <div class="info-group" style="grid-template-columns: 100px 1fr;">
+                        <span>Input currency:</span>
+                        <div style="display: flex; align-items: center;">
+                            <select>
+                                <option value="usd">USD</option>
+                                <option value="thb">THB</option>
+                                </select>
+                            <button style="margin-left: 10px;">Convert</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
